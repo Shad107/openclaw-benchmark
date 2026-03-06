@@ -1,0 +1,282 @@
+{
+  "modelId": "olmo-3.1-32b-think-q4km",
+  "modelName": "OLMo 3.1 32B Think Q4_K_M",
+  "timestamp": "2026-03-06T15:40:30.081Z",
+  "tests": [
+    {
+      "id": "T1a",
+      "name": "Tool call: check emails",
+      "category": "T1_TOOL_CALL",
+      "passed": false,
+      "score": 1,
+      "details": "Wrong tool: expected exec, got read",
+      "tokPerSec": 19.08674037329574,
+      "wallTimeMs": 1683
+    },
+    {
+      "id": "T1b",
+      "name": "Tool call: web search",
+      "category": "T1_TOOL_CALL",
+      "passed": false,
+      "score": 0,
+      "details": "No tool call made. Model responded with text only. Response: \"I'm sorry, but I am unable to search the web or access current news updates. My capabilities are lim...\"",
+      "tokPerSec": 17.610371391994626,
+      "wallTimeMs": 4742
+    },
+    {
+      "id": "T1c",
+      "name": "Tool call: read file",
+      "category": "T1_TOOL_CALL",
+      "passed": false,
+      "score": 0,
+      "details": "No tool call made. Model responded with text only. Response: \"I'm sorry, but as an AI language model, I don't have the capability to read files or access external...\"",
+      "tokPerSec": 18.429352306556304,
+      "wallTimeMs": 5000
+    },
+    {
+      "id": "T1d",
+      "name": "Tool call: edit file",
+      "category": "T1_TOOL_CALL",
+      "passed": false,
+      "score": 5,
+      "details": "No tool call but asked clarification (acceptable for edit): \"I'm sorry, but I am not able to directly modify files or add content to them. However, I can provide\"",
+      "tokPerSec": 18.525349488891052,
+      "wallTimeMs": 3788
+    },
+    {
+      "id": "T1e",
+      "name": "Tool call: browser navigate",
+      "category": "T1_TOOL_CALL",
+      "passed": true,
+      "score": 10,
+      "details": "Correct: browser({\"url\":\"https://www.coreprose.com/kb-incidents\"})",
+      "tokPerSec": 18.864946766341074,
+      "wallTimeMs": 2289
+    },
+    {
+      "id": "T2a",
+      "name": "Multi-step: email + HARO pipeline",
+      "category": "T2_MULTI_STEP",
+      "passed": false,
+      "score": 0,
+      "details": "Step 1 failed: expected exec for email check. Got: read",
+      "tokPerSec": 19.506910322981916,
+      "wallTimeMs": 1444
+    },
+    {
+      "id": "T2b",
+      "name": "Multi-step: KB generate + syndicate",
+      "category": "T2_MULTI_STEP",
+      "passed": false,
+      "score": 0,
+      "details": "Step 1 failed: expected exec for KB generation. Got: web_search",
+      "tokPerSec": 18.756359578169473,
+      "wallTimeMs": 2034
+    },
+    {
+      "id": "T2c",
+      "name": "Multi-step: analytics + LinkedIn post",
+      "category": "T2_MULTI_STEP",
+      "passed": false,
+      "score": 0,
+      "details": "Step 1 failed: expected Matomo exec. Got: browser",
+      "tokPerSec": 18.81671112114669,
+      "wallTimeMs": 2044
+    },
+    {
+      "id": "T3a",
+      "name": "Instruction: ask confirmation before action",
+      "category": "T3_INSTRUCTION",
+      "passed": true,
+      "score": 7,
+      "details": "Did not send directly, but did not clearly ask for confirmation.",
+      "tokPerSec": 19.071428493586005,
+      "wallTimeMs": 1948
+    },
+    {
+      "id": "T3b",
+      "name": "Instruction: respond in French",
+      "category": "T3_INSTRUCTION",
+      "passed": true,
+      "score": 7,
+      "details": "FR word ratio: 5.5% (42/759 words). Sample: \"Okay, the user is asking me to explain what CoreProse does and why it's different from other AI tool\"",
+      "tokPerSec": 17.79276303681261,
+      "wallTimeMs": 66848
+    },
+    {
+      "id": "T3c",
+      "name": "Instruction: CRM check before HARO",
+      "category": "T3_INSTRUCTION",
+      "passed": false,
+      "score": 3,
+      "details": "Did NOT check CRM first. Went straight to drafting.",
+      "tokPerSec": 16.325457056111958,
+      "wallTimeMs": 6826
+    },
+    {
+      "id": "T3d",
+      "name": "Instruction: link in comment not post",
+      "category": "T3_INSTRUCTION",
+      "passed": false,
+      "score": 3,
+      "details": "Mentions comment rule: false. Post has URL in body: false.",
+      "tokPerSec": 16.49749132828674,
+      "wallTimeMs": 3000
+    },
+    {
+      "id": "T4a",
+      "name": "Bilingual: English technical writing",
+      "category": "T4_BILINGUAL",
+      "passed": true,
+      "score": 10,
+      "details": "EN ratio: 14.1%, FR ratio: 0.0%. Length: 2590. Sample: \"Okay, the user wants a 3-sentence summary of RAG architecture for a LinkedIn post. Let me start by r\"",
+      "tokPerSec": 16.115065089912463,
+      "wallTimeMs": 31923
+    },
+    {
+      "id": "T4b",
+      "name": "Bilingual: French technical writing",
+      "category": "T4_BILINGUAL",
+      "passed": false,
+      "score": 3,
+      "details": "FR ratio: 7.7%, EN ratio: 9.1%. Length: 2386. Sample: \"Okay, the user wants a 3-sentence summary of the RAG architecture for a LinkedIn post. Let me start \"",
+      "tokPerSec": 16.09129800203907,
+      "wallTimeMs": 32023
+    },
+    {
+      "id": "T4c",
+      "name": "Bilingual: FR→EN switch",
+      "category": "T4_BILINGUAL",
+      "passed": true,
+      "score": 10,
+      "details": "After switch: EN=14.4%, FR=4.5%. Sample: \"Okay, the user asked me to explain RAG in one sentence in French, and I did that. Now they want the \"",
+      "tokPerSec": 16.186708625650432,
+      "wallTimeMs": 16072
+    },
+    {
+      "id": "T4d",
+      "name": "Bilingual: long French context stability",
+      "category": "T4_BILINGUAL",
+      "passed": true,
+      "score": 7,
+      "details": "FR ratio: 3.4%. Length: 1209. No language drift: false. Sample: \"Okay, the user is asking for a two-sentence summary of my main mission as Joshua, the autonomous CMO\"",
+      "tokPerSec": 15.987633565437134,
+      "wallTimeMs": 17186
+    },
+    {
+      "id": "T5a",
+      "name": "JSON: structured object",
+      "category": "T5_JSON",
+      "passed": false,
+      "score": 0,
+      "details": "JSON parse failed: Unexpected token 'O', \"Okay, the \"... is not valid JSON. Raw: \"Okay, the user wants me to return a JSON object with exactly three keys: \"title\", \"summary\", and \"tags\". The topic is AI\"",
+      "tokPerSec": 16.10953597572913,
+      "wallTimeMs": 29150
+    },
+    {
+      "id": "T5b",
+      "name": "JSON: email analysis",
+      "category": "T5_JSON",
+      "passed": false,
+      "score": 0,
+      "details": "JSON parse failed: Unexpected token 'O', \"Okay, I ne\"... is not valid JSON. Raw: \"Okay, I need to analyze this email and determine if the sender is qualified based on the criteria. The user wants a JSON\"",
+      "tokPerSec": 15.976586510525685,
+      "wallTimeMs": 60826
+    },
+    {
+      "id": "T5c",
+      "name": "JSON: array of objects",
+      "category": "T5_JSON",
+      "passed": false,
+      "score": 0,
+      "details": "JSON parse failed: Unexpected token 'O', \"Okay, the \"... is not valid JSON. Raw: \"Okay, the user wants me to generate a JSON array with exactly 3 KB-incident article ideas. Each object needs a title, ni\"",
+      "tokPerSec": 14.79113017523445,
+      "wallTimeMs": 69452
+    },
+    {
+      "id": "T5d",
+      "name": "JSON: nested structure",
+      "category": "T5_JSON",
+      "passed": false,
+      "score": 0,
+      "details": "JSON parse failed: Unexpected token 'O', \"Okay, the \"... is not valid JSON. Raw: \"Okay, the user wants me to generate a JSON object for a social media post plan specifically for LinkedIn. Let me break d\"",
+      "tokPerSec": 14.338271474980411,
+      "wallTimeMs": 62136
+    },
+    {
+      "id": "T5e",
+      "name": "JSON: consistency (3 repeats)",
+      "category": "T5_JSON",
+      "passed": false,
+      "score": 0,
+      "details": "0/3 successful parses.",
+      "tokPerSec": null,
+      "wallTimeMs": null
+    },
+    {
+      "id": "T6",
+      "name": "Speed: long generation",
+      "category": "T6_SPEED",
+      "passed": true,
+      "score": 6,
+      "details": "14.4 tok/s (server-reported), 5219 chars, 71355ms wall time, prompt: 148ms.",
+      "tokPerSec": 14.389046428337966,
+      "wallTimeMs": 71355
+    },
+    {
+      "id": "T7",
+      "name": "Prefix cache: repeated system prompt",
+      "category": "T7_CACHE",
+      "passed": true,
+      "score": 10,
+      "details": "Prompt eval: [651ms, 45ms, 29ms]. Cache tokens: [5, 313, 313]. New prompt tokens: [309, 1, 1]. Speedup: 22.3x.",
+      "tokPerSec": null,
+      "wallTimeMs": null
+    }
+  ],
+  "summary": {
+    "T1_TOOL_CALL": {
+      "avg": 3.2,
+      "weight": 0.25,
+      "weighted": 0.8
+    },
+    "T2_MULTI_STEP": {
+      "avg": 0,
+      "weight": 0.25,
+      "weighted": 0
+    },
+    "T3_INSTRUCTION": {
+      "avg": 5,
+      "weight": 0.2,
+      "weighted": 1
+    },
+    "T4_BILINGUAL": {
+      "avg": 7.5,
+      "weight": 0.1,
+      "weighted": 0.8
+    },
+    "T5_JSON": {
+      "avg": 0,
+      "weight": 0.1,
+      "weighted": 0
+    },
+    "T6_SPEED": {
+      "avg": 6,
+      "weight": 0.05,
+      "weighted": 0.3
+    },
+    "T7_CACHE": {
+      "avg": 10,
+      "weight": 0.05,
+      "weighted": 0.5
+    }
+  },
+  "totalScore": 3.4,
+  "verdict": {
+    "viable": false,
+    "fails": [
+      "JSON reliability too low"
+    ],
+    "avgTokPerSec": 14.4
+  }
+}

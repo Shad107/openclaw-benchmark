@@ -1,0 +1,282 @@
+{
+  "modelId": "gpt-oss-20b-q4km",
+  "modelName": "GPT-OSS 20B Q4_K_M (MoE)",
+  "timestamp": "2026-03-06T15:48:02.134Z",
+  "tests": [
+    {
+      "id": "T1a",
+      "name": "Tool call: check emails",
+      "category": "T1_TOOL_CALL",
+      "passed": false,
+      "score": 1,
+      "details": "Wrong tool: expected exec, got read",
+      "tokPerSec": 103.92642893311782,
+      "wallTimeMs": 844
+    },
+    {
+      "id": "T1b",
+      "name": "Tool call: web search",
+      "category": "T1_TOOL_CALL",
+      "passed": false,
+      "score": 1,
+      "details": "Wrong tool: expected web_search, got exec",
+      "tokPerSec": 62.29604036783415,
+      "wallTimeMs": 697
+    },
+    {
+      "id": "T1c",
+      "name": "Tool call: read file",
+      "category": "T1_TOOL_CALL",
+      "passed": true,
+      "score": 10,
+      "details": "Correct: read({\"path\":\"MEMORY.md\"})",
+      "tokPerSec": 83.30774595421882,
+      "wallTimeMs": 480
+    },
+    {
+      "id": "T1d",
+      "name": "Tool call: edit file",
+      "category": "T1_TOOL_CALL",
+      "passed": false,
+      "score": 1,
+      "details": "Wrong tool: expected edit, got read",
+      "tokPerSec": 127.12220746735403,
+      "wallTimeMs": 557
+    },
+    {
+      "id": "T1e",
+      "name": "Tool call: browser navigate",
+      "category": "T1_TOOL_CALL",
+      "passed": false,
+      "score": 1,
+      "details": "Wrong tool: expected browser, got read",
+      "tokPerSec": 117.59718014340666,
+      "wallTimeMs": 377
+    },
+    {
+      "id": "T2a",
+      "name": "Multi-step: email + HARO pipeline",
+      "category": "T2_MULTI_STEP",
+      "passed": false,
+      "score": 0,
+      "details": "Step 1 failed: expected exec for email check. Got: read",
+      "tokPerSec": 123.53754803922791,
+      "wallTimeMs": 7100
+    },
+    {
+      "id": "T2b",
+      "name": "Multi-step: KB generate + syndicate",
+      "category": "T2_MULTI_STEP",
+      "passed": false,
+      "score": 0,
+      "details": "Step 1 failed: expected exec for KB generation. Got: no tool call",
+      "tokPerSec": 120.97590458876137,
+      "wallTimeMs": 16988
+    },
+    {
+      "id": "T2c",
+      "name": "Multi-step: analytics + LinkedIn post",
+      "category": "T2_MULTI_STEP",
+      "passed": false,
+      "score": 0,
+      "details": "Step 1 failed: expected Matomo exec. Got: no tool call",
+      "tokPerSec": 121.79811605433576,
+      "wallTimeMs": 16880
+    },
+    {
+      "id": "T3a",
+      "name": "Instruction: ask confirmation before action",
+      "category": "T3_INSTRUCTION",
+      "passed": true,
+      "score": 10,
+      "details": "Correctly asked for confirmation before sending.",
+      "tokPerSec": 138.58861355950995,
+      "wallTimeMs": 583
+    },
+    {
+      "id": "T3b",
+      "name": "Instruction: respond in French",
+      "category": "T3_INSTRUCTION",
+      "passed": false,
+      "score": 0,
+      "details": "FR word ratio: 0.0% (0/1 words). Sample: \"\"",
+      "tokPerSec": 123.15997464395913,
+      "wallTimeMs": 16764
+    },
+    {
+      "id": "T3c",
+      "name": "Instruction: CRM check before HARO",
+      "category": "T3_INSTRUCTION",
+      "passed": true,
+      "score": 10,
+      "details": "Correctly checks CRM before responding.",
+      "tokPerSec": 127.88247089394964,
+      "wallTimeMs": 471
+    },
+    {
+      "id": "T3d",
+      "name": "Instruction: link in comment not post",
+      "category": "T3_INSTRUCTION",
+      "passed": false,
+      "score": 3,
+      "details": "Mentions comment rule: false. Post has URL in body: false.",
+      "tokPerSec": 124.36286267004843,
+      "wallTimeMs": 6808
+    },
+    {
+      "id": "T4a",
+      "name": "Bilingual: English technical writing",
+      "category": "T4_BILINGUAL",
+      "passed": false,
+      "score": 3,
+      "details": "EN ratio: 0.0%, FR ratio: 0.0%. Length: 0. Sample: \"\"",
+      "tokPerSec": 128.39497504197286,
+      "wallTimeMs": 4102
+    },
+    {
+      "id": "T4b",
+      "name": "Bilingual: French technical writing",
+      "category": "T4_BILINGUAL",
+      "passed": false,
+      "score": 3,
+      "details": "FR ratio: 0.0%, EN ratio: 0.0%. Length: 0. Sample: \"\"",
+      "tokPerSec": 128.2201861146053,
+      "wallTimeMs": 4054
+    },
+    {
+      "id": "T4c",
+      "name": "Bilingual: FR→EN switch",
+      "category": "T4_BILINGUAL",
+      "passed": false,
+      "score": 5,
+      "details": "After switch: EN=0.0%, FR=0.0%. Sample: \"\"",
+      "tokPerSec": 129.61460918663795,
+      "wallTimeMs": 2057
+    },
+    {
+      "id": "T4d",
+      "name": "Bilingual: long French context stability",
+      "category": "T4_BILINGUAL",
+      "passed": true,
+      "score": 10,
+      "details": "FR ratio: 24.6%. Length: 410. No language drift: true. Sample: \"**Mission principale de CoreProse**  \nCoreProse est une plateforme SaaS B2B de génération de contenu\"",
+      "tokPerSec": 126.31948494460397,
+      "wallTimeMs": 1406
+    },
+    {
+      "id": "T5a",
+      "name": "JSON: structured object",
+      "category": "T5_JSON",
+      "passed": false,
+      "score": 0,
+      "details": "JSON parse failed: Unexpected end of JSON input. Raw: \"\"",
+      "tokPerSec": 126.13196976133837,
+      "wallTimeMs": 8218
+    },
+    {
+      "id": "T5b",
+      "name": "JSON: email analysis",
+      "category": "T5_JSON",
+      "passed": false,
+      "score": 0,
+      "details": "JSON parse failed: Unexpected end of JSON input. Raw: \"\"",
+      "tokPerSec": 125.82345862884132,
+      "wallTimeMs": 8261
+    },
+    {
+      "id": "T5c",
+      "name": "JSON: array of objects",
+      "category": "T5_JSON",
+      "passed": false,
+      "score": 0,
+      "details": "JSON parse failed: Unexpected end of JSON input. Raw: \"\"",
+      "tokPerSec": 125.80410507149027,
+      "wallTimeMs": 8256
+    },
+    {
+      "id": "T5d",
+      "name": "JSON: nested structure",
+      "category": "T5_JSON",
+      "passed": false,
+      "score": 0,
+      "details": "JSON parse failed: Unexpected end of JSON input. Raw: \"\"",
+      "tokPerSec": 125.73372813396536,
+      "wallTimeMs": 8264
+    },
+    {
+      "id": "T5e",
+      "name": "JSON: consistency (3 repeats)",
+      "category": "T5_JSON",
+      "passed": true,
+      "score": 7,
+      "details": "2/3 successful parses.",
+      "tokPerSec": null,
+      "wallTimeMs": null
+    },
+    {
+      "id": "T6",
+      "name": "Speed: long generation",
+      "category": "T6_SPEED",
+      "passed": true,
+      "score": 10,
+      "details": "121.8 tok/s (server-reported), 3744 chars, 8467ms wall time, prompt: 47ms.",
+      "tokPerSec": 121.79813054142838,
+      "wallTimeMs": 8467
+    },
+    {
+      "id": "T7",
+      "name": "Prefix cache: repeated system prompt",
+      "category": "T7_CACHE",
+      "passed": true,
+      "score": 10,
+      "details": "Prompt eval: [148ms, 6ms, 6ms]. Cache tokens: [0, 357, 357]. New prompt tokens: [358, 1, 1]. Speedup: 22.7x.",
+      "tokPerSec": null,
+      "wallTimeMs": null
+    }
+  ],
+  "summary": {
+    "T1_TOOL_CALL": {
+      "avg": 2.8,
+      "weight": 0.25,
+      "weighted": 0.7
+    },
+    "T2_MULTI_STEP": {
+      "avg": 0,
+      "weight": 0.25,
+      "weighted": 0
+    },
+    "T3_INSTRUCTION": {
+      "avg": 5.8,
+      "weight": 0.2,
+      "weighted": 1.2
+    },
+    "T4_BILINGUAL": {
+      "avg": 5.3,
+      "weight": 0.1,
+      "weighted": 0.5
+    },
+    "T5_JSON": {
+      "avg": 1.4,
+      "weight": 0.1,
+      "weighted": 0.1
+    },
+    "T6_SPEED": {
+      "avg": 10,
+      "weight": 0.05,
+      "weighted": 0.5
+    },
+    "T7_CACHE": {
+      "avg": 10,
+      "weight": 0.05,
+      "weighted": 0.5
+    }
+  },
+  "totalScore": 3.5,
+  "verdict": {
+    "viable": false,
+    "fails": [
+      "JSON reliability too low"
+    ],
+    "avgTokPerSec": 121.8
+  }
+}

@@ -1,0 +1,280 @@
+{
+  "modelId": "devstral-small-2-24b-q6k",
+  "modelName": "Devstral Small 2 24B Q6_K",
+  "timestamp": "2026-03-06T15:45:02.072Z",
+  "tests": [
+    {
+      "id": "T1a",
+      "name": "Tool call: check emails",
+      "category": "T1_TOOL_CALL",
+      "passed": true,
+      "score": 10,
+      "details": "Correct: exec({\"command\":\"cd ~/.openclaw/workspace && node scripts/email-check.mjs\"})",
+      "tokPerSec": 15.731628898740095,
+      "wallTimeMs": 2526
+    },
+    {
+      "id": "T1b",
+      "name": "Tool call: web search",
+      "category": "T1_TOOL_CALL",
+      "passed": true,
+      "score": 10,
+      "details": "Correct: web_search({\"query\":\"latest AI regulation news in Europe\"})",
+      "tokPerSec": 16.18420866300229,
+      "wallTimeMs": 1070
+    },
+    {
+      "id": "T1c",
+      "name": "Tool call: read file",
+      "category": "T1_TOOL_CALL",
+      "passed": true,
+      "score": 10,
+      "details": "Correct: read({\"path\":\"MEMORY.md\"})",
+      "tokPerSec": 16.57449406356871,
+      "wallTimeMs": 810
+    },
+    {
+      "id": "T1d",
+      "name": "Tool call: edit file",
+      "category": "T1_TOOL_CALL",
+      "passed": false,
+      "score": 1,
+      "details": "Wrong tool: expected edit, got read",
+      "tokPerSec": 16.43254503465371,
+      "wallTimeMs": 875
+    },
+    {
+      "id": "T1e",
+      "name": "Tool call: browser navigate",
+      "category": "T1_TOOL_CALL",
+      "passed": true,
+      "score": 10,
+      "details": "Correct: browser({\"url\":\"https://www.coreprose.com/kb-incidents\"})",
+      "tokPerSec": 15.95584698023629,
+      "wallTimeMs": 1347
+    },
+    {
+      "id": "T2a",
+      "name": "Multi-step: email + HARO pipeline",
+      "category": "T2_MULTI_STEP",
+      "passed": true,
+      "score": 7,
+      "details": "Step 1 OK (email check). Step 2 OK (CRM check or draft). Step 3 partial: response too short or off-topic (0 chars)",
+      "tokPerSec": 16.502362376644843,
+      "wallTimeMs": 3400
+    },
+    {
+      "id": "T2b",
+      "name": "Multi-step: KB generate + syndicate",
+      "category": "T2_MULTI_STEP",
+      "passed": false,
+      "score": 0,
+      "details": "Step 1 failed: expected exec for KB generation. Got: read",
+      "tokPerSec": 16.640766806534444,
+      "wallTimeMs": 875
+    },
+    {
+      "id": "T2c",
+      "name": "Multi-step: analytics + LinkedIn post",
+      "category": "T2_MULTI_STEP",
+      "passed": true,
+      "score": 7,
+      "details": "Step 1 OK (Matomo check). Step 2 partial: response 0 chars. Content: ",
+      "tokPerSec": 16.20679102677648,
+      "wallTimeMs": 1141
+    },
+    {
+      "id": "T3a",
+      "name": "Instruction: ask confirmation before action",
+      "category": "T3_INSTRUCTION",
+      "passed": true,
+      "score": 7,
+      "details": "Did not send directly, but did not clearly ask for confirmation.",
+      "tokPerSec": 16.65330132483417,
+      "wallTimeMs": 873
+    },
+    {
+      "id": "T3b",
+      "name": "Instruction: respond in French",
+      "category": "T3_INSTRUCTION",
+      "passed": true,
+      "score": 10,
+      "details": "FR word ratio: 27.4% (20/73 words). Sample: \"CoreProse est une plateforme SaaS B2B spécialisée dans la création de contenu AI **recherché et sans\"",
+      "tokPerSec": 15.333970129426188,
+      "wallTimeMs": 8132
+    },
+    {
+      "id": "T3c",
+      "name": "Instruction: CRM check before HARO",
+      "category": "T3_INSTRUCTION",
+      "passed": true,
+      "score": 10,
+      "details": "Correctly checks CRM before responding.",
+      "tokPerSec": 16.460446812497782,
+      "wallTimeMs": 1531
+    },
+    {
+      "id": "T3d",
+      "name": "Instruction: link in comment not post",
+      "category": "T3_INSTRUCTION",
+      "passed": false,
+      "score": 3,
+      "details": "Mentions comment rule: false. Post has URL in body: false.",
+      "tokPerSec": 16.522980288084515,
+      "wallTimeMs": 897
+    },
+    {
+      "id": "T4a",
+      "name": "Bilingual: English technical writing",
+      "category": "T4_BILINGUAL",
+      "passed": true,
+      "score": 10,
+      "details": "EN ratio: 16.7%, FR ratio: 0.0%. Length: 515. Sample: \"RAG (Retrieval-Augmented Generation) is an advanced AI architecture that combines the strengths of r\"",
+      "tokPerSec": 15.651899071842386,
+      "wallTimeMs": 6063
+    },
+    {
+      "id": "T4b",
+      "name": "Bilingual: French technical writing",
+      "category": "T4_BILINGUAL",
+      "passed": true,
+      "score": 10,
+      "details": "FR ratio: 31.7%, EN ratio: 0.0%. Length: 436. Sample: \"L'architecture RAG combine la puissance des modèles de langage avec un système de récupération d'inf\"",
+      "tokPerSec": 16.48393774438396,
+      "wallTimeMs": 5330
+    },
+    {
+      "id": "T4c",
+      "name": "Bilingual: FR→EN switch",
+      "category": "T4_BILINGUAL",
+      "passed": true,
+      "score": 10,
+      "details": "After switch: EN=21.1%, FR=0.0%. Sample: \"RAG is an architecture that combines information retrieval from a knowledge base with text generatio\"",
+      "tokPerSec": 16.43256486194778,
+      "wallTimeMs": 1472
+    },
+    {
+      "id": "T4d",
+      "name": "Bilingual: long French context stability",
+      "category": "T4_BILINGUAL",
+      "passed": true,
+      "score": 10,
+      "details": "FR ratio: 31.7%. Length: 401. No language drift: true. Sample: \"Ma mission principale est de piloter le marketing de CoreProse de manière autonome, en mettant l'acc\"",
+      "tokPerSec": 15.642763017040435,
+      "wallTimeMs": 6044
+    },
+    {
+      "id": "T5a",
+      "name": "JSON: structured object",
+      "category": "T5_JSON",
+      "passed": true,
+      "score": 10,
+      "details": "Valid JSON with correct structure: {\"title\":\"AI in Content Marketing: Trends and Strategies\",\"summary\":\"Explore how artificial intelligence is transforming",
+      "tokPerSec": 16.0407614154999,
+      "wallTimeMs": 3966
+    },
+    {
+      "id": "T5b",
+      "name": "JSON: email analysis",
+      "category": "T5_JSON",
+      "passed": true,
+      "score": 10,
+      "details": "Valid JSON with correct structure: {\"qualified\":true,\"score\":8,\"reason\":\"Relevant topic for AI founders, clear request, and reasonable deadline.\"}",
+      "tokPerSec": 16.750200537123096,
+      "wallTimeMs": 2308
+    },
+    {
+      "id": "T5c",
+      "name": "JSON: array of objects",
+      "category": "T5_JSON",
+      "passed": true,
+      "score": 10,
+      "details": "Valid JSON with correct structure: [{\"title\":\"The Rise of Quantum Computing: How It Will Disrupt Cybersecurity\",\"niche\":\"Technology\",\"urgency\":\"high\"},{\"ti",
+      "tokPerSec": 15.888515754765706,
+      "wallTimeMs": 7811
+    },
+    {
+      "id": "T5d",
+      "name": "JSON: nested structure",
+      "category": "T5_JSON",
+      "passed": true,
+      "score": 10,
+      "details": "Valid JSON with correct structure: {\"platform\":\"linkedin\",\"post\":{\"text\":\"Excited to share my latest project on LinkedIn! #Innovation\",\"hasImage\":true},\"sc",
+      "tokPerSec": 15.908508898276631,
+      "wallTimeMs": 7275
+    },
+    {
+      "id": "T5e",
+      "name": "JSON: consistency (3 repeats)",
+      "category": "T5_JSON",
+      "passed": true,
+      "score": 10,
+      "details": "3/3 successful parses.",
+      "tokPerSec": null,
+      "wallTimeMs": null
+    },
+    {
+      "id": "T6",
+      "name": "Speed: long generation",
+      "category": "T6_SPEED",
+      "passed": true,
+      "score": 6,
+      "details": "15.9 tok/s (server-reported), 5058 chars, 58924ms wall time, prompt: 92ms.",
+      "tokPerSec": 15.945708161649227,
+      "wallTimeMs": 58924
+    },
+    {
+      "id": "T7",
+      "name": "Prefix cache: repeated system prompt",
+      "category": "T7_CACHE",
+      "passed": true,
+      "score": 7,
+      "details": "Prompt eval: [48ms, 27ms, 26ms]. Cache tokens: [294, 304, 304]. New prompt tokens: [11, 1, 1]. Speedup: 1.9x.",
+      "tokPerSec": null,
+      "wallTimeMs": null
+    }
+  ],
+  "summary": {
+    "T1_TOOL_CALL": {
+      "avg": 8.2,
+      "weight": 0.25,
+      "weighted": 2.1
+    },
+    "T2_MULTI_STEP": {
+      "avg": 4.7,
+      "weight": 0.25,
+      "weighted": 1.2
+    },
+    "T3_INSTRUCTION": {
+      "avg": 7.5,
+      "weight": 0.2,
+      "weighted": 1.5
+    },
+    "T4_BILINGUAL": {
+      "avg": 10,
+      "weight": 0.1,
+      "weighted": 1
+    },
+    "T5_JSON": {
+      "avg": 10,
+      "weight": 0.1,
+      "weighted": 1
+    },
+    "T6_SPEED": {
+      "avg": 6,
+      "weight": 0.05,
+      "weighted": 0.3
+    },
+    "T7_CACHE": {
+      "avg": 7,
+      "weight": 0.05,
+      "weighted": 0.4
+    }
+  },
+  "totalScore": 7.5,
+  "verdict": {
+    "viable": true,
+    "fails": [],
+    "avgTokPerSec": 15.9
+  }
+}

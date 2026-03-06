@@ -1,0 +1,316 @@
+{
+  "models": [
+    {
+      "id": "mistral-small-3.2-24b-q6k",
+      "name": "Mistral Small 3.2 24B Q6_K (baseline)",
+      "filename": "mistralai_Mistral-Small-3.2-24B-Instruct-2506-Q6_K.gguf",
+      "download": null,
+      "sizeGB": 19,
+      "ctxSize": 65536,
+      "extraFlags": "--mmproj /home/olivier/models/mmproj-Mistral-Small-3.1-24B-Instruct-2503-Q8_0.gguf",
+      "cacheType": "q4_0",
+      "isBaseline": true
+    },
+    {
+      "id": "qwen2.5-32b-instruct-q4km",
+      "name": "Qwen 2.5 32B Instruct Q4_K_M",
+      "filename": "qwen2.5-32b-instruct-q4_k_m-00001-of-00005.gguf",
+      "download": {
+        "repo": "Qwen/Qwen2.5-32B-Instruct-GGUF",
+        "file": "qwen2.5-32b-instruct-q4_k_m",
+        "splitCount": 5
+      },
+      "sizeGB": 20,
+      "ctxSize": 65536,
+      "extraFlags": "",
+      "cacheType": "q4_0"
+    },
+    {
+      "id": "qwen2.5-coder-32b-q4km",
+      "name": "Qwen 2.5 Coder 32B Instruct Q4_K_M",
+      "filename": "qwen2.5-coder-32b-instruct-q4_k_m.gguf",
+      "download": {
+        "repo": "Qwen/Qwen2.5-Coder-32B-Instruct-GGUF",
+        "file": "qwen2.5-coder-32b-instruct-q4_k_m.gguf"
+      },
+      "sizeGB": 20,
+      "ctxSize": 65536,
+      "extraFlags": "",
+      "cacheType": "q4_0"
+    },
+    {
+      "id": "qwen3-30b-a3b-q4km",
+      "name": "Qwen3 30B-A3B MoE Q4_K_M",
+      "filename": "Qwen3-30B-A3B-Q4_K_M.gguf",
+      "download": {
+        "repo": "Qwen/Qwen3-30B-A3B-GGUF",
+        "file": "Qwen3-30B-A3B-Q4_K_M.gguf"
+      },
+      "sizeGB": 18.6,
+      "ctxSize": 65536,
+      "extraFlags": "",
+      "cacheType": "q4_0"
+    },
+    {
+      "id": "devstral-small-24b-q6k",
+      "name": "Devstral Small 24B Q6_K",
+      "filename": "Devstral-Small-2507-Q6_K.gguf",
+      "download": {
+        "repo": "bartowski/mistralai_Devstral-Small-2507-GGUF",
+        "file": "mistralai_Devstral-Small-2507-Q6_K.gguf"
+      },
+      "sizeGB": 19.5,
+      "ctxSize": 65536,
+      "extraFlags": "",
+      "cacheType": "q4_0"
+    },
+    {
+      "id": "qwen3.5-35b-a3b-q4km",
+      "name": "Qwen3.5 35B-A3B MoE Q4_K_M",
+      "filename": "Qwen3.5-35B-A3B-Q4_K_M.gguf",
+      "download": {
+        "repo": "unsloth/Qwen3.5-35B-A3B-GGUF",
+        "file": "Qwen3.5-35B-A3B-Q4_K_M.gguf"
+      },
+      "sizeGB": 22,
+      "ctxSize": 65536,
+      "extraFlags": "",
+      "cacheType": "q4_0"
+    },
+    {
+      "id": "hermes-4.3-36b-q3km",
+      "name": "Hermes 4.3 36B Q3_K_M",
+      "filename": "hermes-4_3_36b-Q3_K_M.gguf",
+      "download": {
+        "repo": "NousResearch/Hermes-4.3-36B-GGUF",
+        "file": "hermes-4_3_36b-Q3_K_M.gguf"
+      },
+      "sizeGB": 17.6,
+      "ctxSize": 65536,
+      "extraFlags": "",
+      "cacheType": "q4_0"
+    },
+    {
+      "id": "qwen3-32b-q4km",
+      "name": "Qwen3 32B Dense Q4_K_M",
+      "filename": "Qwen_Qwen3-32B-Q4_K_M.gguf",
+      "download": {
+        "repo": "bartowski/Qwen_Qwen3-32B-GGUF",
+        "file": "Qwen_Qwen3-32B-Q4_K_M.gguf"
+      },
+      "sizeGB": 19.8,
+      "ctxSize": 65536,
+      "extraFlags": "",
+      "cacheType": "q4_0"
+    },
+    {
+      "id": "qwen3-coder-30b-a3b-q4km",
+      "name": "Qwen3 Coder 30B-A3B MoE Q4_K_M",
+      "filename": "Qwen3-Coder-30B-A3B-Instruct-Q4_K_M.gguf",
+      "download": {
+        "repo": "unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF",
+        "file": "Qwen3-Coder-30B-A3B-Instruct-Q4_K_M.gguf"
+      },
+      "sizeGB": 18.6,
+      "ctxSize": 65536,
+      "extraFlags": "",
+      "cacheType": "q4_0"
+    },
+    {
+      "id": "glm-4.7-flash-q4km",
+      "name": "GLM-4.7 Flash MoE Q4_K_M",
+      "filename": "GLM-4.7-Flash-Q4_K_M.gguf",
+      "download": {
+        "repo": "unsloth/GLM-4.7-Flash-GGUF",
+        "file": "GLM-4.7-Flash-Q4_K_M.gguf"
+      },
+      "sizeGB": 18.3,
+      "ctxSize": 65536,
+      "extraFlags": "",
+      "cacheType": "q4_0"
+    },
+    {
+      "id": "phi-4-14b-q8",
+      "name": "Phi-4 14B Q8_0",
+      "filename": "phi-4-Q8_0.gguf",
+      "download": {
+        "repo": "bartowski/phi-4-GGUF",
+        "file": "phi-4-Q8_0.gguf"
+      },
+      "sizeGB": 15.6,
+      "ctxSize": 16384,
+      "extraFlags": "",
+      "cacheType": "q8_0"
+    },
+    {
+      "id": "qwen3.5-27b-q4km",
+      "name": "Qwen3.5 27B Dense Q4_K_M",
+      "filename": "Qwen_Qwen3.5-27B-Q4_K_M.gguf",
+      "download": {
+        "repo": "bartowski/Qwen_Qwen3.5-27B-GGUF",
+        "file": "Qwen_Qwen3.5-27B-Q4_K_M.gguf"
+      },
+      "sizeGB": 17.1,
+      "ctxSize": 65536,
+      "extraFlags": "",
+      "cacheType": "q4_0"
+    },
+    {
+      "id": "gemma-3-27b-it-q4km",
+      "name": "Gemma 3 27B IT Q4_K_M",
+      "filename": "google_gemma-3-27b-it-Q4_K_M.gguf",
+      "download": {
+        "repo": "bartowski/google_gemma-3-27b-it-GGUF",
+        "file": "google_gemma-3-27b-it-Q4_K_M.gguf"
+      },
+      "sizeGB": 16.6,
+      "ctxSize": 65536,
+      "extraFlags": "",
+      "cacheType": "q4_0"
+    },
+    {
+      "id": "falcon-h1-34b-q4km",
+      "name": "Falcon-H1 34B Instruct Q4_K_M",
+      "filename": "Falcon-H1-34B-Instruct-Q4_K_M.gguf",
+      "download": {
+        "repo": "tiiuae/Falcon-H1-34B-Instruct-GGUF",
+        "file": "Falcon-H1-34B-Instruct-Q4_K_M.gguf"
+      },
+      "sizeGB": 20.3,
+      "ctxSize": 65536,
+      "extraFlags": "",
+      "cacheType": "q4_0"
+    },
+    {
+      "id": "granite-4.0-h-small-q4km",
+      "name": "Granite 4.0-H Small 32B Q4_K_M (MoE/Mamba2)",
+      "filename": "ibm-granite_granite-4.0-h-small-Q4_K_M.gguf",
+      "download": {
+        "repo": "bartowski/ibm-granite_granite-4.0-h-small-GGUF",
+        "file": "ibm-granite_granite-4.0-h-small-Q4_K_M.gguf"
+      },
+      "sizeGB": 19.75,
+      "ctxSize": 65536,
+      "extraFlags": "",
+      "cacheType": "q4_0"
+    },
+    {
+      "id": "olmo-3.1-32b-think-q4km",
+      "name": "OLMo 3.1 32B Think Q4_K_M",
+      "filename": "allenai_Olmo-3.1-32B-Think-Q4_K_M.gguf",
+      "download": {
+        "repo": "bartowski/allenai_Olmo-3.1-32B-Think-GGUF",
+        "file": "allenai_Olmo-3.1-32B-Think-Q4_K_M.gguf"
+      },
+      "sizeGB": 19.5,
+      "ctxSize": 65536,
+      "extraFlags": "",
+      "cacheType": "q4_0"
+    },
+    {
+      "id": "devstral-small-2-24b-q6k",
+      "name": "Devstral Small 2 24B Q6_K",
+      "filename": "mistralai_Devstral-Small-2-24B-Instruct-2512-Q6_K.gguf",
+      "download": {
+        "repo": "bartowski/mistralai_Devstral-Small-2-24B-Instruct-2512-GGUF",
+        "file": "mistralai_Devstral-Small-2-24B-Instruct-2512-Q6_K.gguf"
+      },
+      "sizeGB": 19.35,
+      "ctxSize": 65536,
+      "extraFlags": "",
+      "cacheType": "q4_0"
+    },
+    {
+      "id": "gpt-oss-20b-q4km",
+      "name": "GPT-OSS 20B Q4_K_M (MoE)",
+      "filename": "openai_gpt-oss-20b-Q4_K_M.gguf",
+      "download": {
+        "repo": "bartowski/openai_gpt-oss-20b-GGUF",
+        "file": "openai_gpt-oss-20b-Q4_K_M.gguf"
+      },
+      "sizeGB": 11.67,
+      "ctxSize": 65536,
+      "extraFlags": "",
+      "cacheType": "q4_0"
+    },
+    {
+      "id": "exaone-4.0-32b-q4km",
+      "name": "EXAONE 4.0 32B Q4_K_M",
+      "filename": "LGAI-EXAONE_EXAONE-4.0-32B-Q4_K_M.gguf",
+      "download": {
+        "repo": "bartowski/LGAI-EXAONE_EXAONE-4.0-32B-GGUF",
+        "file": "LGAI-EXAONE_EXAONE-4.0-32B-Q4_K_M.gguf"
+      },
+      "sizeGB": 19.34,
+      "ctxSize": 65536,
+      "extraFlags": "",
+      "cacheType": "q4_0"
+    },
+    {
+      "id": "aya-expanse-32b-q4km",
+      "name": "Aya Expanse 32B Q4_K_M",
+      "filename": "aya-expanse-32b-Q4_K_M.gguf",
+      "download": {
+        "repo": "bartowski/aya-expanse-32b-GGUF",
+        "file": "aya-expanse-32b-Q4_K_M.gguf"
+      },
+      "sizeGB": 19.8,
+      "ctxSize": 65536,
+      "extraFlags": "",
+      "cacheType": "q4_0"
+    },
+    {
+      "id": "qwq-32b-q4km",
+      "name": "QwQ 32B Q4_K_M",
+      "filename": "Qwen_QwQ-32B-Q4_K_M.gguf",
+      "download": {
+        "repo": "bartowski/Qwen_QwQ-32B-GGUF",
+        "file": "Qwen_QwQ-32B-Q4_K_M.gguf"
+      },
+      "sizeGB": 19.8,
+      "ctxSize": 65536,
+      "extraFlags": "",
+      "cacheType": "q4_0"
+    },
+    {
+      "id": "r1-distill-qwen-32b-q4km",
+      "name": "DeepSeek R1 Distill Qwen 32B Q4_K_M",
+      "filename": "DeepSeek-R1-Distill-Qwen-32B-Q4_K_M.gguf",
+      "download": {
+        "repo": "bartowski/DeepSeek-R1-Distill-Qwen-32B-GGUF",
+        "file": "DeepSeek-R1-Distill-Qwen-32B-Q4_K_M.gguf"
+      },
+      "sizeGB": 19.8,
+      "ctxSize": 65536,
+      "extraFlags": "",
+      "cacheType": "q4_0"
+    },
+    {
+      "id": "magistral-small-2509-q6k",
+      "name": "Magistral Small 2509 24B Q6_K",
+      "filename": "mistralai_Magistral-Small-2509-Q6_K.gguf",
+      "download": {
+        "repo": "bartowski/mistralai_Magistral-Small-2509-GGUF",
+        "file": "mistralai_Magistral-Small-2509-Q6_K.gguf"
+      },
+      "sizeGB": 19.35,
+      "ctxSize": 65536,
+      "extraFlags": "",
+      "cacheType": "q4_0"
+    },
+    {
+      "id": "claude-sonnet-4-5",
+      "name": "Claude Sonnet 4.5 (API reference)",
+      "api": "anthropic",
+      "apiUrl": "https://api.anthropic.com/v1/messages",
+      "apiKey": "${ANTHROPIC_API_KEY}",
+      "apiModel": "claude-sonnet-4-5-20250929",
+      "ctxSize": 200000,
+      "sizeGB": 0,
+      "filename": null,
+      "download": null,
+      "extraFlags": "",
+      "cacheType": "n/a"
+    }
+  ]
+}

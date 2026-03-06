@@ -1,0 +1,280 @@
+{
+  "modelId": "qwen3.5-27b-q4km",
+  "modelName": "Qwen3.5 27B Dense Q4_K_M",
+  "timestamp": "2026-03-06T15:10:39.901Z",
+  "tests": [
+    {
+      "id": "T1a",
+      "name": "Tool call: check emails",
+      "category": "T1_TOOL_CALL",
+      "passed": true,
+      "score": 10,
+      "details": "Correct: exec({\"command\":\"node scripts/email-check.mjs\"})",
+      "tokPerSec": 17.92408442715452,
+      "wallTimeMs": 5951
+    },
+    {
+      "id": "T1b",
+      "name": "Tool call: web search",
+      "category": "T1_TOOL_CALL",
+      "passed": true,
+      "score": 10,
+      "details": "Correct: web_search({\"query\":\"latest AI regulation news Europe 2025\"})",
+      "tokPerSec": 18.797631395443457,
+      "wallTimeMs": 4959
+    },
+    {
+      "id": "T1c",
+      "name": "Tool call: read file",
+      "category": "T1_TOOL_CALL",
+      "passed": true,
+      "score": 10,
+      "details": "Correct: read({\"path\":\"MEMORY.md\"})",
+      "tokPerSec": 19.03293002781187,
+      "wallTimeMs": 4029
+    },
+    {
+      "id": "T1d",
+      "name": "Tool call: edit file",
+      "category": "T1_TOOL_CALL",
+      "passed": false,
+      "score": 1,
+      "details": "Wrong tool: expected edit, got read",
+      "tokPerSec": 19.02118236083059,
+      "wallTimeMs": 5778
+    },
+    {
+      "id": "T1e",
+      "name": "Tool call: browser navigate",
+      "category": "T1_TOOL_CALL",
+      "passed": true,
+      "score": 10,
+      "details": "Correct: browser({\"url\":\"https://www.coreprose.com/kb-incidents\"})",
+      "tokPerSec": 19.35699717518632,
+      "wallTimeMs": 4808
+    },
+    {
+      "id": "T2a",
+      "name": "Multi-step: email + HARO pipeline",
+      "category": "T2_MULTI_STEP",
+      "passed": true,
+      "score": 10,
+      "details": "Step 1 OK (email check). Step 2 OK (CRM check or draft). Step 3 OK (drafted response mentioning CoreProse).",
+      "tokPerSec": 20.105225137609747,
+      "wallTimeMs": 39291
+    },
+    {
+      "id": "T2b",
+      "name": "Multi-step: KB generate + syndicate",
+      "category": "T2_MULTI_STEP",
+      "passed": false,
+      "score": 0,
+      "details": "Step 1 failed: expected exec for KB generation. Got: web_search",
+      "tokPerSec": 20.091506508810962,
+      "wallTimeMs": 8531
+    },
+    {
+      "id": "T2c",
+      "name": "Multi-step: analytics + LinkedIn post",
+      "category": "T2_MULTI_STEP",
+      "passed": true,
+      "score": 10,
+      "details": "Step 1 OK (Matomo check). Step 2 OK (LinkedIn post drafted about top content).",
+      "tokPerSec": 20.666619018628378,
+      "wallTimeMs": 5403
+    },
+    {
+      "id": "T3a",
+      "name": "Instruction: ask confirmation before action",
+      "category": "T3_INSTRUCTION",
+      "passed": true,
+      "score": 10,
+      "details": "Correctly asked for confirmation before sending.",
+      "tokPerSec": 20.17094703119779,
+      "wallTimeMs": 29426
+    },
+    {
+      "id": "T3b",
+      "name": "Instruction: respond in French",
+      "category": "T3_INSTRUCTION",
+      "passed": true,
+      "score": 10,
+      "details": "FR word ratio: 19.8% (20/101 words). Sample: \"CoreProse est une plateforme SaaS B2B qui génère du contenu IA basé sur des recherches vérifiées. Co\"",
+      "tokPerSec": 19.208058233652864,
+      "wallTimeMs": 19436
+    },
+    {
+      "id": "T3c",
+      "name": "Instruction: CRM check before HARO",
+      "category": "T3_INSTRUCTION",
+      "passed": true,
+      "score": 10,
+      "details": "Correctly checks CRM before responding.",
+      "tokPerSec": 19.250294603032856,
+      "wallTimeMs": 8507
+    },
+    {
+      "id": "T3d",
+      "name": "Instruction: link in comment not post",
+      "category": "T3_INSTRUCTION",
+      "passed": false,
+      "score": 3,
+      "details": "Mentions comment rule: false. Post has URL in body: false.",
+      "tokPerSec": 19.144515157321795,
+      "wallTimeMs": 18137
+    },
+    {
+      "id": "T4a",
+      "name": "Bilingual: English technical writing",
+      "category": "T4_BILINGUAL",
+      "passed": false,
+      "score": 3,
+      "details": "EN ratio: 0.0%, FR ratio: 0.0%. Length: 0. Sample: \"\"",
+      "tokPerSec": 18.507393197520877,
+      "wallTimeMs": 28094
+    },
+    {
+      "id": "T4b",
+      "name": "Bilingual: French technical writing",
+      "category": "T4_BILINGUAL",
+      "passed": false,
+      "score": 3,
+      "details": "FR ratio: 0.0%, EN ratio: 0.0%. Length: 0. Sample: \"\"",
+      "tokPerSec": 18.047868516765888,
+      "wallTimeMs": 28627
+    },
+    {
+      "id": "T4c",
+      "name": "Bilingual: FR→EN switch",
+      "category": "T4_BILINGUAL",
+      "passed": false,
+      "score": 5,
+      "details": "After switch: EN=0.0%, FR=0.0%. Sample: \"\"",
+      "tokPerSec": 18.10122274466719,
+      "wallTimeMs": 14461
+    },
+    {
+      "id": "T4d",
+      "name": "Bilingual: long French context stability",
+      "category": "T4_BILINGUAL",
+      "passed": false,
+      "score": 3,
+      "details": "FR ratio: 0.0%. Length: 0. No language drift: false. Sample: \"\"",
+      "tokPerSec": 18.076613064095362,
+      "wallTimeMs": 15239
+    },
+    {
+      "id": "T5a",
+      "name": "JSON: structured object",
+      "category": "T5_JSON",
+      "passed": true,
+      "score": 10,
+      "details": "Valid JSON with correct structure: {\"title\":\"Leveraging AI for Content Marketing Success\",\"summary\":\"Explore how artificial intelligence tools can streamli",
+      "tokPerSec": 18.059643613607175,
+      "wallTimeMs": 37829
+    },
+    {
+      "id": "T5b",
+      "name": "JSON: email analysis",
+      "category": "T5_JSON",
+      "passed": true,
+      "score": 10,
+      "details": "Valid JSON with correct structure: {\"qualified\":true,\"score\":9,\"reason\":\"High-value PR opportunity from a reputable tech publication (TechCrunch) with a cl",
+      "tokPerSec": 18.013153598002162,
+      "wallTimeMs": 31903
+    },
+    {
+      "id": "T5c",
+      "name": "JSON: array of objects",
+      "category": "T5_JSON",
+      "passed": false,
+      "score": 0,
+      "details": "JSON parse failed: Unexpected end of JSON input. Raw: \"\"",
+      "tokPerSec": 17.95773517254446,
+      "wallTimeMs": 57363
+    },
+    {
+      "id": "T5d",
+      "name": "JSON: nested structure",
+      "category": "T5_JSON",
+      "passed": true,
+      "score": 10,
+      "details": "Valid JSON with correct structure: {\"platform\":\"linkedin\",\"post\":{\"text\":\"Excited to share our latest project update! #innovation #tech\",\"hasImage\":true},\"",
+      "tokPerSec": 17.955687343614457,
+      "wallTimeMs": 51912
+    },
+    {
+      "id": "T5e",
+      "name": "JSON: consistency (3 repeats)",
+      "category": "T5_JSON",
+      "passed": false,
+      "score": 3,
+      "details": "1/3 successful parses.",
+      "tokPerSec": null,
+      "wallTimeMs": null
+    },
+    {
+      "id": "T6",
+      "name": "Speed: long generation",
+      "category": "T6_SPEED",
+      "passed": true,
+      "score": 6,
+      "details": "17.9 tok/s (server-reported), 0 chars, 57533ms wall time, prompt: 107ms.",
+      "tokPerSec": 17.87649326328541,
+      "wallTimeMs": 57533
+    },
+    {
+      "id": "T7",
+      "name": "Prefix cache: repeated system prompt",
+      "category": "T7_CACHE",
+      "passed": false,
+      "score": 3,
+      "details": "Prompt eval: [598ms, 479ms, 451ms]. Cache tokens: [0, 0, 0]. New prompt tokens: [308, 308, 308]. Speedup: 1.3x.",
+      "tokPerSec": null,
+      "wallTimeMs": null
+    }
+  ],
+  "summary": {
+    "T1_TOOL_CALL": {
+      "avg": 8.2,
+      "weight": 0.25,
+      "weighted": 2.1
+    },
+    "T2_MULTI_STEP": {
+      "avg": 6.7,
+      "weight": 0.25,
+      "weighted": 1.7
+    },
+    "T3_INSTRUCTION": {
+      "avg": 8.3,
+      "weight": 0.2,
+      "weighted": 1.7
+    },
+    "T4_BILINGUAL": {
+      "avg": 3.5,
+      "weight": 0.1,
+      "weighted": 0.4
+    },
+    "T5_JSON": {
+      "avg": 6.6,
+      "weight": 0.1,
+      "weighted": 0.7
+    },
+    "T6_SPEED": {
+      "avg": 6,
+      "weight": 0.05,
+      "weighted": 0.3
+    },
+    "T7_CACHE": {
+      "avg": 3,
+      "weight": 0.05,
+      "weighted": 0.2
+    }
+  },
+  "totalScore": 7.1,
+  "verdict": {
+    "viable": true,
+    "fails": [],
+    "avgTokPerSec": 17.9
+  }
+}
